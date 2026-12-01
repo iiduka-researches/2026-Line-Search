@@ -1,6 +1,8 @@
-# 2026-Line-Search
+# Line search, fallback step-size, nonconvex optimization, targeted clean-label poisoning
+## Abstract
+In targeted clean-label poisoning, an update direction computed from the training loss need not be a descent direction for the adversarial loss. We study a retraining procedure that selects the step size by a line search on the adversarial loss and uses a fallback step size whenever the search is skipped or accepts no step size. We derive an upper bound on the minimum, over the first $K$ iterations, of the expected squared norm of the adversarial-loss gradient. The bound relates the fallback step sizes to the alignment of accepted descent directions with the negative adversarial-loss gradient. For an alignment lower bound proportional to $(k+1)^{-s}$, with $0\leq s<1$, and a fallback step size proportional to $(k+1)^{-q}$, with $q\geq 0$, the bound tends to zero if and only if $q>s$. In CIFAR-10 experiments with both Armijo and Wolfe line searches, each of the three decaying fallback schedules yielded a lower final-epoch adversarial-loss gradient norm, averaged over ten targets, than the corresponding constant schedule.
 
-Line-search experiments, organized into two independent directories.
+## Line-search experiments, organized into two independent directories.
 
 | Directory | Experiment |
 |---|---|
