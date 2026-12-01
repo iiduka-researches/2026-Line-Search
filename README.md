@@ -6,7 +6,7 @@ In targeted clean-label poisoning, an update direction computed from the trainin
 
 | Directory | Experiment |
 |---|---|
-| [CleanLabel_Attack](CleanLabel_Attack/) | Clean-label data poisoning and Wolfe diagnostics |
+| [CleanLabel_Attack](CleanLabel_Attack/) | Clean-label data poisoning and line search diagnostics |
 | [ToyExperience](ToyExperience/) | Two-dimensional problem with a circle of minimizers |
 
 Only source code, configuration, dependencies, tests, and documentation are included.
