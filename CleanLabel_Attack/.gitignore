@@ -1,0 +1,12 @@
+*.out
+*.pt
+*.pth
+/data/
+
+# Experiment outputs stay out of the repository
+/data*/
+/results/
+/reports/
+/research_notes/
+/logs/
+/core

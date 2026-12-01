@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# task spooler (tsp) on this project's own queue, separate from any other tsp queue.
+#
+# Usage: experiment/tq [tsp options], e.g.
+#   experiment/tq -l        list jobs
+#   experiment/tq -t ID     follow a job's output
+#   experiment/tq -k ID     stop a running job (its container is stopped too)
+#   experiment/tq -r ID     remove a queued job
+export TS_SOCKET="${TS_SOCKET:-/tmp/cleanlabel-tsp-$(id -u).socket}"
+exec tsp "$@"

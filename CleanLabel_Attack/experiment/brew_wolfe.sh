@@ -1,0 +1,10 @@
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 0 --pmix --epochs 40 --vruns 8 > bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 1 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 2 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 3 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 4 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 5 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 6 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 7 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 8 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1
+docker compose run --rm poison python  brew_poison.py --wolfe 0.9 1e-4    --net ResNet18 --dataset CIFAR10 --load_pretrained_model ResNet18_CIFAR10 --poisonkey 9 --pmix --epochs 40 --vruns 8 >> bew_wolfe.log 2>&1

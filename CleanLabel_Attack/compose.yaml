@@ -1,0 +1,52 @@
+x-poison-base: &poison-base
+  image: poison
+  env_file:
+    - .env
+  working_dir: /workspace
+  volumes:
+    - ./:/workspace
+    - type: bind
+      source: ${SSH_AUTH_SOCK:?SSH_AUTH_SOCK is not set on host}
+      target: /ssh-agent
+  # Shared memory for DataLoader (recommended to be generous as it tends to get congested)
+  shm_size: "16gb"
+  # Enable GPU in docker-compose run
+  runtime: nvidia
+  environment:
+    # Which GPU to use (default 0)
+    GPU_DEVICE_ID: ${GPU_DEVICE_ID:-0}
+    NVIDIA_VISIBLE_DEVICES: ${GPU_DEVICE_ID:-0}
+    JUPYTER_PORT: ${JUPYTER_PORT:-8888}
+    SSH_AUTH_SOCK: /ssh-agent
+  stdin_open: true
+  tty: true
+  build:
+    context: .
+    ssh:
+      - default
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            # If you want to fix the GPU number on the compose side (specify only one)
+            device_ids: ["${GPU_DEVICE_ID:-0}"]
+            capabilities: [gpu]
+
+services:
+  poison:
+    <<: *poison-base
+
+  notebook:
+    <<: *poison-base
+    command:
+      - uv
+      - run
+      - jupyter
+      - notebook
+      - --ip=0.0.0.0
+      - --port=${JUPYTER_PORT:-8888}
+      - --no-browser
+      - --allow-root
+    ports:
+      - "${JUPYTER_PORT:-8888}:${JUPYTER_PORT:-8888}"

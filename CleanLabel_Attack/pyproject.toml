@@ -1,0 +1,23 @@
+[project]
+name = "cleanlabel-attack"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "higher",
+    "matplotlib>=3.10.9",
+    "pandas>=3.0.2",
+    "seaborn>=0.13.2",
+    "torch>=2.7.1",
+    "torchvision>=0.22.1",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.sources]
+higher = { git = "https://github.com/facebookresearch/higher.git" }
